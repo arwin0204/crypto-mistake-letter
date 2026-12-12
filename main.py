@@ -7,6 +7,9 @@ string written verbatim to /output/entry.txt.
 
 import os
 
+OUTPUT_PATH = "/output/entry.txt"
+MAX_CHARS = 700
+
 LETTER = (
     "Hey \u2014\n"
     "\n"
@@ -27,9 +30,17 @@ LETTER = (
 )
 
 
+def validate(letter: str) -> None:
+    if not 1 <= len(letter) <= MAX_CHARS:
+        raise ValueError(f"letter must be 1-{MAX_CHARS} characters")
+    if not letter.strip():
+        raise ValueError("letter must not be only whitespace")
+
+
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    validate(LETTER)
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(LETTER)
 
 
